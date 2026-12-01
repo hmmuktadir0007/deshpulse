@@ -84,18 +84,6 @@ section{margin:34px 0}
 .num b{display:block;font-size:1.15rem;color:var(--red)}
 .num span{font-size:.78rem;color:var(--muted)}
 
-/* gates */
-.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
-.gate{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--red);border-radius:12px;padding:16px}
-.gate:nth-child(2){border-top-color:var(--amber)} .gate:nth-child(3){border-top-color:var(--teal)} .gate:nth-child(4){border-top-color:var(--ink2)} .gate:nth-child(5){border-top-color:var(--red)}
-.gate b{font-size:1.6rem;display:block}
-.gate h3{margin:2px 0 6px;font-size:1rem}
-.gate p{margin:0;font-size:.88rem;color:var(--muted)}
-.quickcard{background:var(--ink);color:#F5EDD8;border-radius:14px;padding:20px;margin-top:16px}
-.quickcard h3{margin:0 0 10px;color:var(--amber)}
-.quickcard ol{margin:0;padding-left:22px}
-.quickcard li{margin:4px 0}
-
 /* two col */
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
@@ -118,8 +106,8 @@ th{background:var(--paper);font-weight:700}
 .note{background:var(--teal-bg);border-radius:12px;padding:16px 18px;font-size:.95rem}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;color:var(--muted);font-size:.9rem}
 .hidden{display:none!important}
-@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.gates{grid-template-columns:1fr 1fr}.team,.social{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
-@media(max-width:560px){.grid,.two,.gates,.team,.social{grid-template-columns:1fr}.brand h1{font-size:1.6rem}.hero h2{font-size:1.35rem} table{display:block;overflow-x:auto}}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.team,.social{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:560px){.grid,.two,.team,.social{grid-template-columns:1fr}.brand h1{font-size:1.6rem}.hero h2{font-size:1.35rem} table{display:block;overflow-x:auto}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -248,29 +236,6 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 34px;colo
 
     </div>
     <p class="note" style="margin-top:16px"><b>কীভাবে পড়বেন:</b> প্রতিটি কার্ডে প্রথমে সারসংক্ষেপ, তারপর <b>সূত্র</b> — কোন সংবাদমাধ্যমের প্রতিবেদন থেকে নেওয়া, তার লিংকসহ। DeshPulse নিজে প্রতিবেদক নয়; আমরা যাচাই করে সারসংক্ষেপ করি, কৃতিত্ব দিই মূল মাধ্যমকে। ভুল পেলে ১ ঘণ্টার মধ্যে বাংলায় সংশোধনী প্রকাশ করি।</p>
-  </section>
-
-  <!-- VERIFICATION -->
-  <section id="verify">
-    <div class="sec-head"><h2 class="serif">যাচাই ছাড়া প্রকাশ নয় — ৫টি গেট</h2><p>একটি গেটে আটকালেই খবর HOLD</p></div>
-    <div class="gates">
-      <div class="gate"><b>১</b><h3>হোয়াইটলিস্ট উৎস</h3><p>শুধু Prothom Alo, Daily Star, bdnews24, TBS, BBC Bangla, Reuters, AP-এর মতো নামকরা মাধ্যম। ফেসবুক পোস্ট বা ভাইরাল ভিডিও কখনো উৎস নয়।</p></div>
-      <div class="gate"><b>২</b><h3>২-উৎস / ৩-উৎস নিয়ম</h3><p>সাধারণ খবরে ২টি স্বতন্ত্র উৎস; ব্রেকিং, মৃত্যু, রাজনীতি বা টাকার খবরে ৩টি — যার অন্তত একটি প্রাথমিক বা সরকারি সূত্র।</p></div>
-      <div class="gate"><b>৩</b><h3>তথ্য মিলিয়ে দেখা</h3><p>তারিখ, নাম, সংখ্যা ও উদ্ধৃতি দুই উৎসে মিলতে হবে। ছবি/ভিডিও রিভার্স-চেক — পুরোনো ছবি আজকের ঘটনা হিসেবে কখনো নয়।</p></div>
-      <div class="gate"><b>৪</b><h3>Gemini — দ্বিতীয় যাচাইকারী</h3><p>AI শুধু সারসংক্ষেপের ভাষা ও তথ্যের মিল পরীক্ষা করে। Gemini কখনো উৎস নয়, উৎসের সংখ্যায়ও গণনা হয় না।</p></div>
-      <div class="gate"><b>৫</b><h3>সম্পাদকের অনুমোদন</h3><p>যিনি খবর লিখবেন, তিনি নিজে অনুমোদন দিতে পারবেন না। প্রতিটি পোস্টে সূত্র, লিংক ও সময় বাধ্যতামূলক। ভুল হলে প্রকাশ্য সংশোধনী।</p></div>
-    </div>
-    <div class="quickcard">
-      <h3>প্রকাশের আগে — ৫ প্রশ্ন</h3>
-      <ol>
-        <li>উৎস কি বিশ্বস্ত তালিকার?</li>
-        <li>স্বতন্ত্র ২টি (সংবেদনশীল হলে ৩টি) উৎস কি একমত?</li>
-        <li>তারিখ, নাম, সংখ্যা, উদ্ধৃতি মিলেছে?</li>
-        <li>ছবি/ভিডিও কি এই ঘটনারই?</li>
-        <li>সম্পাদক কি অনুমোদন দিয়েছেন?</li>
-      </ol>
-      <p style="margin:10px 0 0">একটিও “না” হলে — প্রকাশ নয়, HOLD। কিল সুইচ: একটি ভুল পোস্ট ধরা পড়লেই পুরো কিউ থেমে যায়।</p>
-    </div>
   </section>
 
   <!-- DESKS + BRAND -->
