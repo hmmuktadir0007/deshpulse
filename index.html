@@ -32,6 +32,9 @@ button,[role="button"],select,summary{min-height:2.25rem}
 .datebar{border-bottom:1px solid var(--line);font-size:.84rem;color:var(--muted)}
 .datebar .wrap{display:flex;justify-content:space-between;gap:12px;padding-top:7px;padding-bottom:7px;flex-wrap:wrap}
 .datebar b{color:var(--text)}
+.datebar .clock{font-size:1.12rem;font-weight:700;color:var(--text);background:var(--rail);border:1px solid var(--line);border-radius:999px;padding:3px 13px;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.datebar .clock svg{flex:none}
+.datebar .clock b{color:var(--red);font-size:1.12rem;font-variant-numeric:tabular-nums}
 
 /* masthead */
 .mast{padding:20px 0 14px;border-bottom:3px double var(--line-strong)}
@@ -131,7 +134,7 @@ footer{border-top:3px double var(--line-strong);margin-top:40px;padding:22px 0 3
 
 <div class="datebar"><div class="wrap">
   <span><b>বুধবার, ২ ডিসেম্বর ২০২৬</b> • ঢাকা, বাংলাদেশ</span>
-  <span>স্থানীয় সময়: <b id="live-clock">--:--:--</b></span>
+  <span class="clock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>স্থানীয় সময়: <b id="live-clock">--:--:--</b></span>
   <span>সর্বশেষ হালনাগাদ: <b>সকাল ০৮:৪০</b> (ঢাকা সময়)</span>
 </div></div>
 
