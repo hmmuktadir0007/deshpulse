@@ -61,7 +61,12 @@ footer .soc svg{width:15px;height:15px;vertical-align:-2px;margin-right:4px}
 /* ticker */
 .ticker{background:var(--ink);color:#fff;padding:9px 14px;display:flex;gap:12px;align-items:center;margin:14px 0 0;overflow:hidden}
 .ticker .lbl{background:var(--red);color:#fff;font-weight:700;font-size:.8rem;padding:3px 10px;white-space:nowrap}
-.ticker-track{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.92rem}
+.ticker-track{flex:1;min-width:0;overflow:hidden;font-size:.92rem}
+.ticker-scroll{display:inline-block;white-space:nowrap;animation:tickscroll 45s linear infinite;will-change:transform}
+.ticker-scroll span{padding-right:2.5em}
+.ticker:hover .ticker-scroll{animation-play-state:paused}
+@keyframes tickscroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.ticker-scroll{animation:none}}
 
 /* front page: lead + latest rail */
 .front{display:grid;grid-template-columns:1fr 320px;gap:0;margin-top:18px;border-top:1px solid var(--line)}
@@ -126,6 +131,7 @@ footer{border-top:3px double var(--line-strong);margin-top:40px;padding:22px 0 3
 
 <div class="datebar"><div class="wrap">
   <span><b>বুধবার, ২ ডিসেম্বর ২০২৬</b> • ঢাকা, বাংলাদেশ</span>
+  <span>স্থানীয় সময়: <b id="live-clock">--:--:--</b></span>
   <span>সর্বশেষ হালনাগাদ: <b>সকাল ০৮:৪০</b> (ঢাকা সময়)</span>
 </div></div>
 
@@ -156,7 +162,7 @@ footer{border-top:3px double var(--line-strong);margin-top:40px;padding:22px 0 3
 
   <div class="ticker" role="marquee" aria-label="শিরোনাম">
     <span class="lbl">এই মুহূর্তে</span>
-    <div class="ticker-track">ওয়ারেন বাফেট আর নেই, ৯৬ বছর বয়সে • স্যার মাইকেল কেইন আর নেই, ৯৩ বছর বয়সে • প্রথম ওয়ানডেতে বাংলাদেশকে ৬ উইকেটে হারাল দক্ষিণ আফ্রিকা • ‘দ্য সামার আই টার্নড প্রিটি’ সিনেমা আসছে ৩০ জুন ২০২৭ • আজ ঢাকায় রোদেলা দিন, সর্বোচ্চ ২৮°</div>
+    <div class="ticker-track"><div class="ticker-scroll"><span>ওয়ারেন বাফেট আর নেই, ৯৬ বছর বয়সে • স্যার মাইকেল কেইন আর নেই, ৯৩ বছর বয়সে • প্রথম ওয়ানডেতে বাংলাদেশকে ৬ উইকেটে হারাল দক্ষিণ আফ্রিকা • ‘দ্য সামার আই টার্নড প্রিটি’ সিনেমা আসছে ৩০ জুন ২০২৭ • আজ ঢাকায় রোদেলা দিন, সর্বোচ্চ ২৮° • </span><span aria-hidden="true">ওয়ারেন বাফেট আর নেই, ৯৬ বছর বয়সে • স্যার মাইকেল কেইন আর নেই, ৯৩ বছর বয়সে • প্রথম ওয়ানডেতে বাংলাদেশকে ৬ উইকেটে হারাল দক্ষিণ আফ্রিকা • ‘দ্য সামার আই টার্নড প্রিটি’ সিনেমা আসছে ৩০ জুন ২০২৭ • আজ ঢাকায় রোদেলা দিন, সর্বোচ্চ ২৮° • </span></div></div>
   </div>
 
   <!-- FRONT PAGE -->
@@ -309,6 +315,13 @@ footer{border-top:3px double var(--line-strong);margin-top:40px;padding:22px 0 3
       document.getElementById('news').scrollIntoView({behavior:'smooth',block:'start'});
     });
   });
+  var clock=document.getElementById('live-clock');
+  function tickClock(){
+    if(!clock){return}
+    clock.textContent=new Date().toLocaleTimeString('bn-BD',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  }
+  tickClock();
+  setInterval(tickClock,1000);
 })();
 </script>
 </body>
